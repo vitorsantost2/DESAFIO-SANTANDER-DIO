@@ -1,0 +1,74 @@
+# 🔓 Desafio DIO — Força Bruta com Medusa
+
+Projeto prático desenvolvido durante um desafio da **Digital Innovation One (DIO)**, explorando o funcionamento de ataques de força bruta em serviços SSH utilizando Kali Linux, Debian e Medusa.
+
+## 🎯 Objetivo
+
+Simular um ataque de força bruta em um ambiente controlado, identificando credenciais vulneráveis e compreendendo a importância da segurança na autenticação de sistemas.
+
+## 🖥️ Tecnologias e ferramentas
+
+- Kali Linux
+- Debian
+- VirtualBox
+- Nmap
+- Medusa
+- SecLists
+- SSH
+
+## 🌐 Topologia do laboratório
+
+| Máquina | Endereço IP | Função |
+|---|---|---|
+| Kali Linux | `10.10.10.20` | Máquina atacante |
+| Debian | `10.10.10.10` | Máquina alvo |
+
+## ⚙️ Etapas do projeto
+
+1. Configuração das máquinas virtuais em rede interna.
+2. Teste de conectividade utilizando `ping`.
+3. Identificação da porta SSH com Nmap.
+4. Preparação de listas de usuários e senhas.
+5. Execução do teste de força bruta com Medusa.
+6. Validação do acesso por SSH.
+7. Análise dos registros de autenticação com `journalctl`.
+
+## 💻 Comandos utilizados
+
+**Verificação da porta SSH:**
+```bash
+nmap -sV -p 22 10.10.10.10
+```
+
+**Teste de força bruta com Medusa:**
+```bash
+medusa -h 10.10.10.10 -U wordlists/users.txt -P wordlists/passwords.txt -M ssh
+```
+
+**Conexão SSH:**
+```bash
+ssh meudbaula@10.10.10.10
+```
+
+**Verificação dos registros SSH:**
+```bash
+journalctl -u ssh.service
+```
+
+## 📚 Aprendizados
+
+- Fundamentos de segurança da informação.
+- Administração básica de sistemas Linux.
+- Reconhecimento de portas e serviços com Nmap.
+- Testes de autenticação utilizando Medusa.
+- Funcionamento do protocolo SSH.
+- Análise de logs e tentativas de acesso.
+- Boas práticas de proteção contra ataques de força bruta.
+
+## 🔐 Segurança
+
+Todos os testes foram realizados em máquinas virtuais próprias, utilizando uma rede interna no VirtualBox, exclusivamente para fins educacionais.
+
+## 👨‍💻 Autor: Vitor Santos
+
+Projeto desenvolvido como parte dos desafios práticos da **DIO**, com foco no aprendizado contínuo em Linux, redes de computadores e segurança da informação.
